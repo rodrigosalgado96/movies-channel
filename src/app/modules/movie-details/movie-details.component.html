@@ -1,0 +1,85 @@
+<div class="overlay" tabindex="-1" (click)="close()" (keydown.escape)="close()">
+  <section
+    class="dialog"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-labelledby]="'movie-details-title'"
+    (click)="$event.stopPropagation()"
+  >
+    <header class="dialog-header">
+      <h2 class="dialog-title" id="movie-details-title">Movie Details</h2>
+      <button #closeButton type="button" class="icon-button" (click)="close()" aria-label="Close dialog">
+        Close
+      </button>
+    </header>
+
+    <div class="dialog-body">
+      @if (loadError(); as err) {
+        <p class="error" role="alert">{{ err }}</p>
+      } @else if (movie(); as m) {
+        <div class="content">
+          <div class="media">
+            @if (posterUrl(); as url) {
+              <img [src]="url" [alt]="m.title + ' poster'" loading="lazy" decoding="async" />
+            } @else {
+              <div class="poster-fallback" aria-hidden="true"></div>
+            }
+          </div>
+
+          <div class="details">
+            <h3 class="title">{{ m.title }}</h3>
+            <p class="overview">{{ m.overview }}</p>
+
+            <dl class="stats">
+              <dt>Release date</dt>
+              <dd>{{ releaseDateText() }}</dd>
+
+              <dt>Budget</dt>
+              <dd>{{ m.budget | currency: 'USD':'symbol':'1.0-0' }}</dd>
+
+              <dt>Revenue</dt>
+              <dd>{{ m.revenue | currency: 'USD':'symbol':'1.0-0' }}</dd>
+
+              <dt>Average rating</dt>
+              <dd>{{ m.vote_average | number: '1.1-1' }}</dd>
+
+              <dt>Votes</dt>
+              <dd>{{ m.vote_count | number }}</dd>
+
+              <dt>Spoken languages</dt>
+              <dd>{{ spokenLanguagesText() }}</dd>
+            </dl>
+
+            <form class="rating-form" (submit)="submitRating($event)">
+              <label for="user-rating">Your rating</label>
+              <div class="rating-row">
+                <input
+                  id="user-rating"
+                  type="range"
+                  min="0"
+                  max="10"
+                  step="0.5"
+                  [formControl]="ratingControl"
+                  aria-describedby="rating-help"
+                />
+                <output class="rating-value" [attr.aria-label]="'Selected rating ' + (ratingControl.value | number: '1.1-1')">
+                  {{ ratingControl.value | number: '1.1-1' }}
+                </output>
+              </div>
+              <p id="rating-help" class="help">Select a value from 0 to 10. This will be saved later.</p>
+
+              <div class="actions">
+                <button type="submit" class="primary-button">Submit rating</button>
+                @if (submittedRating() !== null) {
+                  <p class="submitted" role="status">Thanks! Your rating: {{ submittedRating() | number: '1.1-1' }}</p>
+                }
+              </div>
+            </form>
+          </div>
+        </div>
+      } @else {
+        <p>Loading…</p>
+      }
+    </div>
+  </section>
+</div>

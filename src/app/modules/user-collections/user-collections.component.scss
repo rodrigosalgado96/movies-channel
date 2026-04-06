@@ -1,0 +1,62 @@
+ .collections-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 15px;
+  margin: 1rem 0;
+
+  .create-button {
+    background-color: #2563eb;
+    color: #ffffff;
+    border: 1px solid #1d4ed8;
+    border-radius: 10px;
+    padding: 0.5rem 0.9rem;
+    text-decoration: none;
+    font-weight: 600;
+  }
+ }
+
+ .empty {
+  color: #6b7280;
+  padding: 2rem 15px;
+ }
+
+ .collections-list {
+  list-style: none;
+  padding: 0 15px 20px;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+
+  .collection-item {
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: #ffffff;
+    padding: 12px;
+
+    .collection-link {
+      display: grid;
+      grid-template-rows: auto auto auto;
+      gap: 6px;
+      text-decoration: none;
+      color: inherit;
+
+      .collection-title {
+        font-weight: 700;
+        color: #111827;
+      }
+
+      .collection-desc {
+        color: #4b5563;
+        font-size: 0.95rem;
+      }
+
+      .collection-count {
+        color: #6b7280;
+        font-size: 0.85rem;
+      }
+    }
+  }
+ } 

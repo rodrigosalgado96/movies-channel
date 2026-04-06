@@ -1,0 +1,99 @@
+<div class="header-controls">
+  <div class="filters">
+    <input
+      id="movies-filter"
+      type="search"
+      inputmode="search"
+      [value]="moviesFilter()"
+      (input)="onFilterInput($event)"
+      placeholder="Type to search (min 3 chars)…"
+      autocomplete="off"
+      spellcheck="false"
+    />
+  </div>
+
+  <div class="pagination-and-actions">
+    @if (totalPages() > 1) {
+      <div class="pagination">
+        <button 
+          (click)="goToPage(currentPage() - 1)" 
+          [disabled]="currentPage() === 1"
+          aria-label="Previous page">
+          <span aria-hidden="true">‹</span>
+          <span class="sr-only">Previous</span>
+        </button>
+        
+        <span class="page-info">Page {{ currentPage() }} of {{ totalPages() }}</span>
+        
+        <button 
+          (click)="goToPage(currentPage() + 1)" 
+          [disabled]="currentPage() === totalPages()"
+          aria-label="Next page">
+          <span aria-hidden="true">›</span>
+          <span class="sr-only">Next</span>
+        </button>
+      </div>
+    }
+
+    @if (selectedCount() > 0) {
+      <div class="selection-actions">
+        <button class="primary" (click)="openCollectionsDialog()" aria-haspopup="dialog">
+          Add to collection ({{ selectedCount() }})
+        </button>
+      </div>
+    }
+  </div>
+</div>
+
+<div class="movies-list" aria-label="Movies list">
+  @for (movie of movies(); track movie.id) {
+    <app-movie-card 
+      [movie]="movie"
+      [selected]="isSelected(movie.id)"
+      (toggle)="onToggleMovie($event)"
+    />
+  } @empty {
+    <p class="no-results">No movies found.</p>
+  }
+</div>
+
+@if (showCollectionsDialog()) {
+  <div class="collections-overlay" role="dialog" aria-modal="true" aria-labelledby="collections-title">
+    <div class="dialog">
+      <h2 id="collections-title">Add to collection</h2>
+      @if (collections().length === 0) {
+        <p class="no-collections">No collections yet.</p>
+        <div class="dialog-actions">
+          <button class="primary" (click)="goToCreateCollection()">Create a collection</button>
+          <button class="secondary" (click)="closeCollectionsDialog()">Cancel</button>
+        </div>
+      } @else {
+        <ul class="collections-list">
+          @for (c of collections(); track c.id) {
+            <li>
+              <label class="collection-option">
+                <input 
+                  type="radio" 
+                  name="collection-choice" 
+                  [value]="c.id" 
+                  [checked]="selectedCollectionId() === c.id"
+                  (change)="selectedCollectionId.set(c.id)"
+                />
+                <span class="label">
+                  <span class="title">{{ c.title }}</span>
+                  <span class="desc">{{ c.description }}</span>
+                </span>
+              </label>
+            </li>
+          }
+        </ul>
+        <div class="dialog-actions">
+          <button class="primary" [disabled]="!selectedCollectionId()" (click)="confirmAddToCollection()">Add</button>
+          <button class="secondary" (click)="closeCollectionsDialog()">Cancel</button>
+        </div>
+      }
+    </div>
+  </div>
+}
+
+<router-outlet />

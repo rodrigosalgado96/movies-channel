@@ -1,0 +1,20 @@
+<div class="collections-header">
+  <h1>Your Collections</h1>
+  <a class="create-button" [routerLink]="['/collections/create']" aria-label="Create a new collection">New collection</a>
+</div>
+
+@if (collections().length === 0) {
+  <p class="empty">No collections yet.</p>
+} @else {
+  <ul class="collections-list">
+    @for (c of collections(); track c.id) {
+      <li class="collection-item">
+        <a class="collection-link" [routerLink]="['/collections', c.id]" aria-label="Open collection {{ c.title }}">
+          <div class="collection-title">{{ c.title }}</div>
+          <div class="collection-desc">{{ c.description }}</div>
+          <div class="collection-count">{{ c.movieIds.length }} movies</div>
+        </a>
+      </li>
+    }
+  </ul>
+}

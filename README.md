@@ -1,59 +1,71 @@
 # MoviesChannel
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.22.
+## 1) Technical Setup
 
-## Development server
+- Requirements
+  - Node.js LTS (v18+ recommended)
+  - npm (comes with Node.js)
+  - Angular CLI v20
+  - Internet access for The Movie Database (TMDB) API
+- Environment
+  - API base URL and key are defined in [environments.ts](file:/src/app/environments/environments.ts).
+  - You can replace the default API_KEY with your own TMDB key if needed.
+- Install
+  - From the project root:
 
-To start a local development server, run:
+    ```bash
+    npm install
+    ```
 
-```bash
-ng serve
-```
+- Start the app (development)
+  - Run:
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+    ```bash
+    npm start
+    ```
 
-## Code scaffolding
+  - Open http://localhost:4200/
+- Build (production)
+  - Run:
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+    ```bash
+    npm run build
+    ```
 
-```bash
-ng generate component component-name
-```
+  - Output artifacts are generated in `dist/movies-channel/`
+- Test (unit)
+  - Run:
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+    ```bash
+    npm test
+    ```
 
-```bash
-ng generate --help
-```
+- Tech highlights
+  - Angular v20 with standalone components and lazy-loaded routes
+  - Signals for local state and derived state, with effects for data fetching
+  - Accessibility-first templates (AXE/WCAG AA mindful)
+  - Resolver-based initial data load and local storage caching for popular movies
 
-## Building
+## 2) About the App
 
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Overview
+  - MoviesChannel lets you browse popular movies, search the catalog, view details, and manage personal collections stored in your browser.
+- Features
+  - Popular list with pagination
+  - Search with alphanumeric-only input and minimum 3 characters
+  - Movie details page with poster, metadata, and guest rating submission
+  - User collections: create, view, remove movies
+  - Multi-select from the list to add several movies to a collection via a dialog
+  - Always-visible selection checkboxes; actions appear only when at least one item is selected
+- Navigation
+  - Root list: `/`
+  - Collections hub: `/collections`
+  - Create collection: `/collections/create`
+  - Collection details: `/collections/:collectionId`
+  - Details inside a collection: `/collections/:collectionId/:movieId`
+  - Details from the root list: `/:movieId`
+- Design principles
+  - Small, focused components with OnPush change detection
+  - Signals for state, computed for derived data, and effects for fetch/update lifecycles
+  - Lazy loading for feature routes to keep initial bundle small
+  - Accessible controls, semantic markup, and screen-reader friendly labels

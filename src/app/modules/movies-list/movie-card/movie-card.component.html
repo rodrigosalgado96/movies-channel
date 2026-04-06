@@ -1,0 +1,33 @@
+<a
+  class="card"
+  [routerLink]="['/', movie().id]"
+  [attr.aria-label]="'View details for ' + movie().title"
+>
+  <div class="poster">
+    @if (posterUrl(); as url) {
+      <img [src]="url" [alt]="movie().title + ' poster'" loading="lazy" decoding="async" />
+    } @else {
+      <div class="poster-fallback" aria-hidden="true"></div>
+    }
+
+    <button
+      type="button"
+      class="select-indicator"
+      [class.selected]="selected()"
+      aria-label="Select {{ movie().title }}"
+      (click)="$event.preventDefault(); $event.stopPropagation(); toggle.emit(movie().id)"
+    >
+      <input type="checkbox" [checked]="selected()" aria-hidden="true" tabindex="-1" />
+      <span aria-hidden="true">✓</span>
+    </button>
+  </div>
+  <div class="meta">
+    <h2 class="title">{{ movie().title }}</h2>
+    <p
+      class="rating"
+      [attr.aria-label]="'Average rating ' + (movie().vote_average | number: '1.1-1')"
+    >
+      {{ movie().vote_average | number: '1.1-1' }}
+    </p>
+  </div>
+</a>

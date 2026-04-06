@@ -1,0 +1,22 @@
+<div class="page-header">
+  <button type="button" class="back-button" (click)="goBack()" aria-label="Go back">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z" fill="currentColor"></path>
+    </svg>
+    <span class="sr-only">Back</span>
+  </button>
+  <h1>Create Collection</h1>
+  <div></div>
+</div>
+
+<form class="create-form" (submit)="submit($event)">
+  <label for="title">Title</label>
+  <input id="title" type="text" [formControl]="form.controls.title" required maxlength="120" />
+
+  <label for="description">Description</label>
+  <textarea id="description" rows="4" [formControl]="form.controls.description" maxlength="500"></textarea>
+
+  <div class="actions">
+    <button type="submit" class="primary">Create</button>
+  </div>
+</form>
