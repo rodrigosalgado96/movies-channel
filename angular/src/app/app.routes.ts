@@ -45,7 +45,7 @@ export const routes: Routes = [
       import('./modules/movies-list/movies-list.component').then(
         (m) => m.MoviesListComponent,
       ),
-    resolve: { movies: moviesListResolver },
+    resolve: { moviesLoaded: moviesListResolver },
     children: [
       {
         path: ':movieId',

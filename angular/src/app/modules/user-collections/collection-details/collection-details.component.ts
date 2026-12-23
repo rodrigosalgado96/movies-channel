@@ -1,10 +1,10 @@
-import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
-import { Location } from '@angular/common';
+import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink, RouterOutlet } from '@angular/router';
-import { forkJoin, map, of, switchMap } from 'rxjs';
+import { Store } from '@ngrx/store';
+import { forkJoin, map, of, switchMap, take } from 'rxjs';
 import { MovieDetails } from '../../../shared/models/movies.models';
-import { CollectionsService } from '../../../shared/services/collections.service';
 import { MoviesService } from '../../../shared/services/movies.service';
+import { CollectionsPageActions, collectionsFeature, selectCollectionById } from '../../../store/collections';
 
 @Component({
   selector: 'app-collection-details',
@@ -14,16 +14,18 @@ import { MoviesService } from '../../../shared/services/movies.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CollectionDetailsComponent implements OnInit {
-  readonly title = signal<string>('');
-  readonly description = signal<string>('');
-  readonly movies = signal<MovieDetails[]>([]);
-  readonly collectionId = signal<string>('');
-
   private readonly route = inject(ActivatedRoute);
-  private readonly collections = inject(CollectionsService);
+  private readonly store = inject(Store);
   private readonly moviesService = inject(MoviesService);
-  private readonly location = inject(Location);
   private readonly router = inject(Router);
+
+  private readonly entities = this.store.selectSignal(collectionsFeature.selectEntities);
+
+  readonly collectionId = signal<string>('');
+  readonly movies = signal<MovieDetails[]>([]);
+  private readonly collection = computed(() => this.entities()[this.collectionId()] ?? null);
+  readonly title = computed(() => this.collection()?.title ?? '');
+  readonly description = computed(() => this.collection()?.description ?? '');
 
   ngOnInit(): void {
     this.route.paramMap
@@ -31,29 +33,32 @@ export class CollectionDetailsComponent implements OnInit {
         map((params) => params.get('collectionId') ?? ''),
         switchMap((id) => {
           this.collectionId.set(id);
-          const c = this.collections.get(id);
-          if (!c || c.movieIds.length === 0) {
-            this.title.set(c?.title ?? '');
-            this.description.set(c?.description ?? '');
+          return this.store.select(selectCollectionById(id)).pipe(take(1));
+        }),
+        switchMap((collection) => {
+          if (!collection || collection.movieIds.length === 0) {
             return of<MovieDetails[]>([]);
           }
-          this.title.set(c.title);
-          this.description.set(c.description);
-          const calls = c.movieIds.map((mid) => this.moviesService.getMovieDetails(mid));
-          return forkJoin(calls);
+          return forkJoin(collection.movieIds.map((id) => this.moviesService.getMovieDetails(id)));
         }),
       )
-      .subscribe((items) => this.movies.set(items ?? []));
+      .subscribe((items) => this.movies.set(items));
   }
 
   remove(movieId: number): void {
-    const id = this.collectionId();
-    if (!id) return;
-    this.collections.removeMovie(id, movieId);
-    this.movies.set(this.movies().filter((m) => m.id !== movieId));
+    const collectionId = this.collectionId();
+    if (!collectionId) return;
+    this.store.dispatch(
+      CollectionsPageActions.movieRemoved({
+        collectionId,
+        movieId,
+        updatedAt: new Date().toISOString(),
+      }),
+    );
+    this.movies.update((movies) => movies.filter((m) => m.id !== movieId));
   }
 
   goBack(): void {
-    this.router.navigate(['/collections']);
+    void this.router.navigate(['/collections']);
   }
 }

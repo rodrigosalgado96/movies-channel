@@ -1,7 +1,7 @@
-import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CollectionsService } from '../../shared/services/collections.service';
-import { UserCollection } from '../../shared/models/user.models';
+import { Store } from '@ngrx/store';
+import { collectionsFeature } from '../../store/collections';
 
 @Component({
   selector: 'app-user-collections',
@@ -10,11 +10,7 @@ import { UserCollection } from '../../shared/models/user.models';
   styleUrl: './user-collections.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class UserCollectionsComponent implements OnInit {
-  private readonly collectionsService = inject(CollectionsService);
-  readonly collections = signal<UserCollection[]>([]);
-
-  ngOnInit(): void {
-    this.collections.set(this.collectionsService.list());
-  }
+export class UserCollectionsComponent {
+  private readonly store = inject(Store);
+  readonly collections = this.store.selectSignal(collectionsFeature.selectAll);
 }

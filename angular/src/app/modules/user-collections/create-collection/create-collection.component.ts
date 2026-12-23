@@ -1,8 +1,9 @@
-import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Location } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { CollectionsService } from '../../../shared/services/collections.service';
+import { Store } from '@ngrx/store';
+import { CollectionsPageActions, createCollection } from '../../../store/collections';
 
 @Component({
   selector: 'app-create-collection',
@@ -11,25 +12,24 @@ import { CollectionsService } from '../../../shared/services/collections.service
   styleUrl: './create-collection.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class CreateCollectionComponent implements OnInit {
+export class CreateCollectionComponent {
   private readonly fb = inject(FormBuilder);
-  private readonly service = inject(CollectionsService);
+  private readonly store = inject(Store);
   private readonly router = inject(Router);
   private readonly location = inject(Location);
 
-  readonly form = this.fb.group({
+  readonly form = this.fb.nonNullable.group({
     title: ['', [Validators.required, Validators.maxLength(120)]],
     description: ['', [Validators.maxLength(500)]],
   });
-
-  ngOnInit(): void {}
 
   submit(event: Event): void {
     event.preventDefault();
     if (this.form.invalid) return;
     const { title, description } = this.form.getRawValue();
-    const created = this.service.create(title as string, description as string);
-    void this.router.navigate(['/collections', created.id]);
+    const collection = createCollection(title, description);
+    this.store.dispatch(CollectionsPageActions.created({ collection }));
+    void this.router.navigate(['/collections', collection.id]);
   }
 
   goBack(): void {
