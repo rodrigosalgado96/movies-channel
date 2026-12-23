@@ -44,3 +44,5 @@ Thumbs.db
 
 # Agent
 AGENTS.md
+# Local environment with the TMDB API key (see environments.example.ts)
+/src/app/environments/environments.ts
