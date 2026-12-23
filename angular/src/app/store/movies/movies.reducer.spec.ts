@@ -6,7 +6,10 @@ const { reducer } = moviesFeature;
 
 describe('movies reducer', () => {
   it('resets the page when the filter changes', () => {
-    const state = reducer({ ...initialMoviesState, page: 4 }, MoviesPageActions.filterChanged({ filter: 'matrix' }));
+    const state = reducer(
+      { ...initialMoviesState, page: 4 },
+      MoviesPageActions.filterChanged({ filter: 'matrix' }),
+    );
     expect(state.filter).toBe('matrix');
     expect(state.page).toBe(1);
   });
@@ -25,7 +28,10 @@ describe('movies reducer', () => {
       total_pages: 10,
       total_results: 200,
     };
-    const state = reducer({ ...initialMoviesState, loading: true }, MoviesApiActions.loadSuccess({ query: { filter: '', page: 2 }, response }));
+    const state = reducer(
+      { ...initialMoviesState, loading: true },
+      MoviesApiActions.loadSuccess({ query: { filter: '', page: 2 }, response }),
+    );
     expect(state.movies.length).toBe(1);
     expect(state.page).toBe(2);
     expect(state.totalPages).toBe(10);

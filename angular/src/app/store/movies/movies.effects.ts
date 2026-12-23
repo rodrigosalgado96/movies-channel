@@ -11,11 +11,7 @@ import { MIN_SEARCH_LENGTH } from './movies.query';
 const SEARCH_DEBOUNCE_MS = 300;
 
 export const loadMovies = createEffect(
-  (
-    actions$ = inject(Actions),
-    store = inject(Store),
-    moviesService = inject(MoviesService),
-  ) => {
+  (actions$ = inject(Actions), store = inject(Store), moviesService = inject(MoviesService)) => {
     const filterChanged$ = actions$.pipe(
       ofType(MoviesPageActions.filterChanged),
       map(({ filter }) => filter.trim()),

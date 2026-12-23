@@ -41,38 +41,41 @@ export const moviesFeature = createFeature({
   name: 'movies',
   reducer: createReducer(
     initialMoviesState,
-    on(MoviesPageActions.opened, (state): MoviesState => ({ ...state, loading: true, error: null })),
-    on(
-      MoviesPageActions.filterChanged,
-      (state, { filter }): MoviesState => ({ ...state, filter, page: 1 }),
-    ),
-    on(
-      MoviesPageActions.pageChanged,
-      (state, { page }): MoviesState => ({ ...state, page, loading: true, error: null }),
-    ),
-    on(
-      MoviesPageActions.toggleSelection,
-      (state, { id }): MoviesState => ({
-        ...state,
-        selectedIds: state.selectedIds.includes(id)
-          ? state.selectedIds.filter((selected) => selected !== id)
-          : [...state.selectedIds, id],
-      }),
-    ),
+    on(MoviesPageActions.opened, (state): MoviesState => ({
+      ...state,
+      loading: true,
+      error: null,
+    })),
+    on(MoviesPageActions.filterChanged, (state, { filter }): MoviesState => ({
+      ...state,
+      filter,
+      page: 1,
+    })),
+    on(MoviesPageActions.pageChanged, (state, { page }): MoviesState => ({
+      ...state,
+      page,
+      loading: true,
+      error: null,
+    })),
+    on(MoviesPageActions.toggleSelection, (state, { id }): MoviesState => ({
+      ...state,
+      selectedIds: state.selectedIds.includes(id)
+        ? state.selectedIds.filter((selected) => selected !== id)
+        : [...state.selectedIds, id],
+    })),
     on(MoviesPageActions.clearSelection, (state): MoviesState => ({ ...state, selectedIds: [] })),
-    on(
-      MoviesApiActions.loadSuccess,
-      (state, { query, response }): MoviesState =>
-        applyResponse({ ...state, cache: { ...state.cache, [queryKey(query)]: response } }, response),
+    on(MoviesApiActions.loadSuccess, (state, { query, response }): MoviesState =>
+      applyResponse({ ...state, cache: { ...state.cache, [queryKey(query)]: response } }, response),
     ),
     on(MoviesCacheActions.hit, (state, { query }): MoviesState => {
       const cached = state.cache[queryKey(query)];
       return cached ? applyResponse(state, cached) : state;
     }),
-    on(
-      MoviesApiActions.loadFailure,
-      (state, { error }): MoviesState => ({ ...state, loading: false, error }),
-    ),
+    on(MoviesApiActions.loadFailure, (state, { error }): MoviesState => ({
+      ...state,
+      loading: false,
+      error,
+    })),
   ),
   extraSelectors: ({ selectSelectedIds, selectFilter, selectPage, selectCache }) => {
     const selectQuery = createSelector(selectFilter, selectPage, toQuery);
