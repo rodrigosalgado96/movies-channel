@@ -1,0 +1,36 @@
+.open {
+  background: transparent;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  border-radius: 9999px;
+  padding: 0.35rem 0.7rem;
+  font: inherit;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid #111827;
+    outline-offset: 2px;
+  }
+}
+
+.dialog {
+  width: min(420px, calc(100% - 2rem));
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+.content {
+  padding: 1rem;
+  overflow-wrap: anywhere;
+
+  h2 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}

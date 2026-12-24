@@ -25,14 +25,16 @@ The repository holds the same idea built with two frameworks. Each folder is a s
 | Folder | Stack | Status | Docs |
 | --- | --- | --- | --- |
 | [angular/](angular/) | Angular 20, signals, NgRx, SSR | Complete | [angular/README.md](angular/README.md) |
-| [react/](react/) | React 19, TypeScript, Vite | In progress | [react/README.md](react/README.md) |
+| [react/](react/) | React 19, React Router (SSR), Redux Toolkit, RTK Query | Complete | [react/README.md](react/README.md) |
 
 ### Getting started
 
-Requirements: Node.js LTS, npm and a free TMDB account.
+Requirements: Node.js LTS (22.22.2 or newer), npm and a free TMDB account.
 
 1. Create an API key at [TMDB → Settings → API](https://www.themoviedb.org/settings/api). Use the **API Key (v3 auth)**.
-2. Set up the Angular app:
+2. Choose an app and set it up.
+
+   **Angular** (http://localhost:4200):
 
    ```bash
    cd angular
@@ -42,17 +44,25 @@ Requirements: Node.js LTS, npm and a free TMDB account.
    npm start
    ```
 
-3. Open http://localhost:4200.
+   **React** (http://localhost:5173):
 
-`environments.ts` is git-ignored, so your key is never committed. Note that in a frontend app the key still reaches the browser, so it is not a real secret.
+   ```bash
+   cd react
+   cp .env.example .env
+   # put your key in TMDB_API_KEY inside .env
+   npm install
+   npm run dev
+   ```
+
+`environments.ts` and `.env` are git-ignored, so your key is never committed. In the Angular app the key still reaches the browser, so it is not a real secret there. In the React app only the server uses it.
 
 ### Repository layout
 
 ```
 .
 ├── angular/            # Angular implementation
-├── react/              # React implementation (in progress)
-├── docs/screenshots/   # images used in this README
+├── react/              # React implementation
+├── docs/screenshots/   # images used in the READMEs
 ├── .gitignore          # rules shared by both projects
 └── README.md
 ```
@@ -74,14 +84,16 @@ O repositório traz a mesma ideia feita com dois frameworks. Cada pasta é um pr
 | Pasta | Stack | Status | Docs |
 | --- | --- | --- | --- |
 | [angular/](angular/) | Angular 20, signals, NgRx, SSR | Completo | [angular/README.md](angular/README.md) |
-| [react/](react/) | React 19, TypeScript, Vite | Em andamento | [react/README.md](react/README.md) |
+| [react/](react/) | React 19, React Router (SSR), Redux Toolkit, RTK Query | Completo | [react/README.md](react/README.md) |
 
 ### Como rodar
 
-Requisitos: Node.js LTS, npm e uma conta gratuita no TMDB.
+Requisitos: Node.js LTS (22.22.2 ou mais novo), npm e uma conta gratuita no TMDB.
 
 1. Gere uma chave em [TMDB → Settings → API](https://www.themoviedb.org/settings/api). Use a **API Key (v3 auth)**.
-2. Configure o app Angular:
+2. Escolha um app e configure.
+
+   **Angular** (http://localhost:4200):
 
    ```bash
    cd angular
@@ -91,17 +103,25 @@ Requisitos: Node.js LTS, npm e uma conta gratuita no TMDB.
    npm start
    ```
 
-3. Abra http://localhost:4200.
+   **React** (http://localhost:5173):
 
-O `environments.ts` está no `.gitignore`, então sua chave nunca é commitada. Lembre que, num app frontend, a chave chega ao navegador do mesmo jeito; ela não é um segredo de verdade.
+   ```bash
+   cd react
+   cp .env.example .env
+   # coloque sua chave em TMDB_API_KEY dentro de .env
+   npm install
+   npm run dev
+   ```
+
+O `environments.ts` e o `.env` estão no `.gitignore`, então sua chave nunca é commitada. No app Angular ela ainda chega ao navegador, então ali não é um segredo de verdade. No app React, só o servidor a usa.
 
 ### Estrutura do repositório
 
 ```
 .
 ├── angular/            # implementação em Angular
-├── react/              # implementação em React (em andamento)
-├── docs/screenshots/   # imagens usadas neste README
+├── react/              # implementação em React
+├── docs/screenshots/   # imagens usadas nos READMEs
 ├── .gitignore          # regras compartilhadas pelos dois projetos
 └── README.md
 ```
