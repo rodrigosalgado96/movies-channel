@@ -1,0 +1,11 @@
+.modal {
+  box-sizing: border-box;
+  padding: 0;
+  border: 0;
+  background: #ffffff;
+  color: #111827;
+
+  &::backdrop {
+    background: rgba(17, 24, 39, 0.55);
+  }
+}
